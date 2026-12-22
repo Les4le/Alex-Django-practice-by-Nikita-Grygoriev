@@ -1,0 +1,11 @@
+{% extends 'main/base.html' %}
+{% block title %}Про мене{% endblock %}
+
+{% block content %}
+<h1>Про мене</h1>
+<div class="subnav">
+  <a href="{% url 'bio' %}">Біографія</a> |
+  <a href="{% url 'facts' %}">Цікаві факти</a>
+</div>
+<p>Оберіть підрозділ вище, щоб дізнатися більше.</p>
+{% endblock %}

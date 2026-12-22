@@ -1,0 +1,12 @@
+{% extends "main/base.html" %}
+{% block title %}Перелік дат — Історія{% endblock %}
+
+{% block content %}
+    <h1>Перелік дат</h1>
+    <ul>
+        <li><strong>1794</strong> — заснування міста</li>
+        <li><strong>1809</strong> — відкриття Одеського оперного театру</li>
+        <li><strong>1991</strong> — проголошення незалежності України</li>
+    </ul>
+    <a href="{% url 'history' %}">← Назад до розділу «Історія»</a>
+{% endblock %}

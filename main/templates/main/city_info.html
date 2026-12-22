@@ -1,0 +1,12 @@
+{% extends 'main/base.html' %}
+{% block title %}Основні дані про місто{% endblock %}
+
+{% block content %}
+<h1>Основні дані</h1>
+<ul>
+  <li><strong>Країна:</strong> Україна</li>
+  <li><strong>Область:</strong> Одеська</li>
+  <li><strong>Рік заснування:</strong> 1794</li>
+</ul>
+<a href="{% url 'my_city' %}">← Назад до розділу «Про моє місто»</a>
+{% endblock %}

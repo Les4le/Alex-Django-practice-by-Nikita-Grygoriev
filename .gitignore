@@ -1,0 +1,26 @@
+# Секрети та локальні конфіги
+.env
+.env.*
+!.env.example
+
+# Віртуальне середовище
+venv/
+.venv/
+
+# Кеш Python і Django
+__pycache__/
+*.py[cod]
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Локальна БД (якщо за умовою не має світитись у репо)
+db.sqlite3
+
+# Медіа та збірка статики
+media/
+staticfiles/
+
+# Редактори
+.vscode/
+.idea/

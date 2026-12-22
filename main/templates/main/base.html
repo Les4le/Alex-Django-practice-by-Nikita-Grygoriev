@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Мій сайт{% endblock %}</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+
+    nav {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+
+    nav a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #0056b3;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .subnav {
+      margin-bottom: 20px;
+    }
+
+    .subnav a {
+      margin-right: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="{% url 'about_me' %}">Про мене</a>
+    <a href="{% url 'my_city' %}">Про моє місто</a>
+    <a href="{% url 'history' %}">Історія</a>
+    <a href="{% url 'catalog' %}">Каталог товарів</a>    
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>
+
+</html>

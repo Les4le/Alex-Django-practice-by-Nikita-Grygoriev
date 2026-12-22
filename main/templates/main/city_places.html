@@ -1,0 +1,12 @@
+{% extends 'main/base.html' %}
+{% block title %}Цікаві місця{% endblock %}
+
+{% block content %}
+<h1>Цікаві місця</h1>
+<ul>
+  <li>Потьомкінські сходи</li>
+  <li>Одеський оперний театр</li>
+  <li>Дерибасівська вулиця</li>
+</ul>
+<a href="{% url 'my_city' %}">← Назад до розділу «Про моє місто»</a>
+{% endblock %}

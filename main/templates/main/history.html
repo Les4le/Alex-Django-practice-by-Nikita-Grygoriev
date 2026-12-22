@@ -1,0 +1,11 @@
+{% extends "main/base.html" %}
+{% block title %}Історія{% endblock %}
+
+{% block content %}
+    <h1>Історія</h1>
+    <div class="subnav">
+        <a href="{% url 'history_dates' %}">Перелік дат</a> |
+        <a href="{% url 'history_facts' %}">Перелік значимих фактів</a>
+    </div>
+    <p>Окрема сторінка розділу History. Оберіть підрозділ вище.</p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'main/base.html' %}
+{% block title %}Про моє місто{% endblock %}
+
+{% block content %}
+<h1>Моє місто — Одеса</h1>
+<div class="subnav">
+  <a href="{% url 'city_info' %}">Основні дані</a> |
+  <a href="{% url 'city_places' %}">Цікаві місця</a>
+</div>
+<p>Оберіть підрозділ вище, щоб переглянути інформацію про місто.</p>
+{% endblock %}

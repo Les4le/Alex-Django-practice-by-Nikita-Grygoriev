@@ -1,0 +1,15 @@
+{% extends "main/base.html" %}
+{% block title %}Погода — {{ city }}{% endblock %}
+
+{% block content %}
+    <h1>Погода — {{ city }}</h1>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <ul>
+            <li><strong>Температура:</strong> {{ temperature }} °C</li>
+            <li><strong>Швидкість вітру:</strong> {{ wind }} км/год</li>
+        </ul>
+    {% endif %}
+{% endblock %}

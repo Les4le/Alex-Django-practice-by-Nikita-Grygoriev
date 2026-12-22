@@ -1,0 +1,122 @@
+{% extends "main/base.html" %}
+{% load static custom_filters %}
+{% block title %}Каталог товарів{% endblock %}
+
+{% block content %}
+    <style>
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .product-card {
+            background: #14161a;
+            color: #f3f4f6;
+            border: 1px solid #2a2f3a;
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .product-card--premium {
+            border: 2px solid #eab308;
+            box-shadow: 0 10px 28px rgba(234, 179, 8, 0.18);
+        }
+        .product-media {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #1f232b;
+            aspect-ratio: 4 / 3;
+        }
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #f97316;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 4px 9px;
+            border-radius: 999px;
+        }
+        .badge-premium {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #facc15;
+            color: #18181b;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .product-category {
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+        .product-title {
+            margin: 0;
+            font-size: 18px;
+        }
+        .product-price-old {
+            font-size: 13px;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+        .product-final {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: auto;
+        }
+        .product-meta {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+    </style>
+
+    <h1>Каталог товарів</h1>
+    <h2>Знайдено товарів: {{ products|length }}</h2>
+
+    {% if products %}
+        <div class="catalog-grid">
+            {% for item in products %}
+                <article class="product-card{% if item.price_uah > 5000 %} product-card--premium{% endif %}">
+                    <div class="product-media">
+                        {% if item.image_path %}
+                            <img src="{% static item.image_path %}" alt="{{ item.name }}">
+                        {% endif %}
+                        {% if item.discount_percent > 0 %}
+                            <span class="badge-discount">-{{ item.discount_percent }}%</span>
+                        {% endif %}
+                        {% if item.price_uah > 5000 %}
+                            <span class="badge-premium">ПРЕМІУМ</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-category">{{ item.category }}</div>
+                    <h3 class="product-title">{{ item.name|reverse_if_a }}</h3>
+
+                    {% if item.discount_percent > 0 %}
+                        <div class="product-price-old">{{ item.price_uah }} грн</div>
+                    {% endif %}
+
+                    <div class="product-final">{{ item.final_price }} грн</div>
+                    <div class="product-meta">Четвер: {{ item.price_uah|thursday_discount }} грн · /53: {{ item.price_uah|div_by_53 }}</div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Товарів поки немає</p>
+    {% endif %}
+{% endblock %}
