@@ -73,16 +73,22 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+db_options = {}
+for key, env_key in (
+    ("driver", "DB_DRIVER"),
+    ("trusted_connection", "DB_TRUSTED_CONNECTION"),
+    ("extra_params", "DB_EXTRA_PARAMS"),
+):
+    val = os.getenv(env_key)
+    if val:
+        db_options[key] = val
+
 DATABASES = {
     "default": {
-        "ENGINE": os.getenv("DB_ENGINE", "django.db.backends.sqlite3"),
-        "NAME": os.getenv("DB_NAME", str(BASE_DIR / "db.sqlite3")),
-        "HOST": os.getenv("DB_HOST", ""),
-        "OPTIONS": {
-            "driver": os.getenv("DB_DRIVER", ""),
-            "trusted_connection": os.getenv("DB_TRUSTED_CONNECTION", ""),
-            "extra_params": os.getenv("DB_EXTRA_PARAMS", ""),
-        },
+        "ENGINE": os.getenv("DB_ENGINE", "mssql"),
+        "NAME": os.getenv("DB_NAME", "django_practice"),
+        "HOST": os.getenv("DB_HOST", "localhost"),
+        "OPTIONS": db_options,
     }
 }
 
